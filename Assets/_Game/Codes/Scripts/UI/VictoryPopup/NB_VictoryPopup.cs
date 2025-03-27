@@ -21,7 +21,6 @@ namespace NultBolts
         {
             NultBoltsManager.Instance.ReloadLevel();
             gameObject.SetActive(false);
-
         }
     }
 }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using UnityEngine;
+using UomaWeb;
 
 namespace NultBolts
 {
@@ -25,13 +26,15 @@ namespace NultBolts
             }
         }
         static LevelConfigs _levelConfigs;
-
-        const string keyIndexLevel_NB = "keyIndexLevel_NB";
+        
         public static int indexLevel_NB
         {
-            get => PlayerPrefs.GetInt(keyIndexLevel_NB, 0);
-            set => PlayerPrefs.SetInt(keyIndexLevel_NB, value);
+            get => PlayerPrefs.GetInt($"ScrewRemoval-CompleteLevel", 0);
+            set => PlayerPrefs.SetInt($"ScrewRemoval-CompleteLevel", value);
         }
+
+        public static int currLevel_NB => indexLevel_NB + 1;
+        
         const string keyLevelUnlock_NB = "keyLevelUnlock_NB";
         public static int levelUnlock_NB
         {

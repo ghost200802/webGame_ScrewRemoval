@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UomaGame;
+using UomaWeb;
 
 namespace NultBolts
 {
@@ -24,19 +26,20 @@ namespace NultBolts
             Application.targetFrameRate = 60;
             gameState = TypeManager.GameState.Ready;
 
-            LoadLevel();
+            StartCoroutine(UomaController.Instance.GetCompleteLevel(LoadLevel));
         }
 
 
-        void LoadLevel()
+        void LoadLevel(int completeLevel)
         {
-            levelController.LoadLevel(DataManager.indexLevel_NB + 1);
+            DataManager.indexLevel_NB = completeLevel;
+            levelController.LoadLevel(DataManager.currLevel_NB);
             actionLoadLevel?.Invoke();
         }
 
         public void ReloadLevel()
         {
-            levelController.LoadLevel(DataManager.indexLevel_NB + 1);
+            levelController.LoadLevel(DataManager.currLevel_NB);
             actionLoadLevel?.Invoke();
         }
 
@@ -45,6 +48,27 @@ namespace NultBolts
             if (_state != gameState)
             {
                 SetGameState(_state);
+                if (_state == TypeManager.GameState.Win)
+                {
+                    Debug.Log($"StartCoroutine -- Win level {DataManager.currLevel_NB}");
+                    StartCoroutine(UomaController.Instance.CompleteLevel(DataManager.currLevel_NB, 3, (result) =>
+                    {
+                        Debug.Log("CompleteLevel Reply -- Win");
+                        if (result.successCode == 0)
+                        {
+                            DataManager.indexLevel_NB = result.currLevel-1;
+                            if (DataManager.levelUnlock_NB < DataManager.indexLevel_NB)
+                            {
+                                DataManager.levelUnlock_NB = DataManager.indexLevel_NB;
+                            }
+                            popupVictory.gameObject.SetActive(true);
+                        }
+                        else
+                        {
+                            popupLose.gameObject.SetActive(true);
+                        }
+                    }));
+                }
             }
         }
 
@@ -54,18 +78,10 @@ namespace NultBolts
             switch (gameState)
             {
                 case TypeManager.GameState.Ready:
-
                     break;
                 case TypeManager.GameState.Playing:
-
                     break;
                 case TypeManager.GameState.Win:
-                    DataManager.indexLevel_NB += 1;
-                    if (DataManager.levelUnlock_NB < DataManager.indexLevel_NB)
-                    {
-                        DataManager.levelUnlock_NB = DataManager.indexLevel_NB;
-                    }
-                    popupVictory.gameObject.SetActive(true);
                     break;
                 case TypeManager.GameState.Lose:
                     popupLose.gameObject.SetActive(true);
