@@ -11,15 +11,36 @@ namespace NultBolts
     {
         [Header("Setup")]
         [SerializeField] TextMeshProUGUI txt_ValueReward;
-        [SerializeField] Button btn_Next;
+        [SerializeField] Button btn_Cancle;
+        [SerializeField] Button btn_Purchase;
+        [SerializeField] private TMP_Text price;
+
+        private bool isFirst = false;
 
         private void Start()
         {
-            btn_Next.onClick.AddListener(Next);
+            btn_Purchase.onClick.AddListener(Purchase);
+            btn_Cancle.onClick.AddListener(Cancle);
         }
 
-        void Next()
+        private void OnEnable()
         {
+            isFirst = true;
+            price.text = $"x{GameHelper.GetItemPrice("skip")}";
+        }
+
+        void Cancle()
+        {
+            gameObject.SetActive(false);
+        }
+
+        void Purchase()
+        {
+            if (!isFirst)
+            {
+                return;
+            }
+            isFirst = false;
             string itemName = "skip";
             StartCoroutine(UomaController.Instance.BuyGameItem(itemName, 1, (resultBuy)=>
             {
