@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UomaWeb;
 
 namespace NultBolts
 {
@@ -15,12 +16,18 @@ namespace NultBolts
         [SerializeField] private Button btnReset;
 
         [SerializeField] private TextMeshProUGUI levelText;
+        [SerializeField] private TextMeshProUGUI goldText;
 
         public void Start()
         {
             btnNext.onClick.AddListener(OnNext);
             btnReset.onClick.AddListener(OnReset);
             btnSetting.onClick.AddListener(OnSetting);
+        }
+
+        public void Update()
+        {
+            goldText.text = $"{UomaDataManager.GetVirtualCurrency()}";
         }
 
         private void OnEnable()
@@ -40,7 +47,21 @@ namespace NultBolts
 
         private void OnNext()
         {
-            NultBoltsManager.Instance.ChangeGameState(TypeManager.GameState.Win);
+            NultBoltsManager.Instance.TrySkipLevel();
+            // string itemName = "skip";
+            // StartCoroutine(UomaController.Instance.BuyGameItem(itemName, 1, (resultBuy)=>
+            // {
+            //     if (resultBuy.successCode == 0)
+            //     {
+            //         StartCoroutine(UomaController.Instance.UseGameItem(itemName, (resultUse) =>
+            //         {
+            //             if (resultUse.successCode == 0)
+            //             {
+            //                 NultBoltsManager.Instance.ChangeGameState(TypeManager.GameState.Win);
+            //             }
+            //         }));
+            //     }
+            // }));
         }
         private void OnReset()
         {

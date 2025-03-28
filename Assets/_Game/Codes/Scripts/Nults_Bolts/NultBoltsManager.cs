@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UomaGame;
 using UomaWeb;
+using UomaWeb.Models;
 
 namespace NultBolts
 {
@@ -16,6 +17,7 @@ namespace NultBolts
         [Header("Popups")]
         [SerializeField] GameObject popupVictory;
         [SerializeField] GameObject popupLose;
+        [SerializeField] GameObject popupBuyItem;
 
         public TypeManager.GameState gameState;
 
@@ -26,6 +28,7 @@ namespace NultBolts
             Application.targetFrameRate = 60;
             gameState = TypeManager.GameState.Ready;
 
+            StartCoroutine(UomaController.Instance.GetVirtualCurrency(null));
             StartCoroutine(UomaController.Instance.GetCompleteLevel(LoadLevel));
         }
 
@@ -41,6 +44,11 @@ namespace NultBolts
         {
             levelController.LoadLevel(DataManager.currLevel_NB);
             actionLoadLevel?.Invoke();
+        }
+
+        public void TrySkipLevel()
+        {
+            popupBuyItem?.SetActive(true);
         }
 
         public void ChangeGameState(TypeManager.GameState _state)
