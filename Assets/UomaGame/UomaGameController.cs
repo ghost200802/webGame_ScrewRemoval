@@ -23,6 +23,6 @@ public class UomaGameController : MonoBehaviour
     public void ReceivePlayerToken(string playerToken)
     {
         this._playerToken = playerToken;
-        Debug.Log("Received PlayerToken: " + playerToken);
+        //Debug.Log("Received PlayerToken: " + playerToken);
     }
 }
